@@ -55,6 +55,8 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+
+
 /*
  * shadcn/ui 및 라이브러리 호환용 토큰입니다.
  * 앱의 색상은 Tailwind 기본 팔레트 클래스로 지정합니다.

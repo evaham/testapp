@@ -19,5 +19,6 @@ export function AdminPageShell({ title, parent, children }) {
         {children ?? "준비 중인 화면입니다."}
       </div>
     </section>
+    
   );
 }
