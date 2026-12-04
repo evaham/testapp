@@ -25,7 +25,6 @@ function SidebarProvider({ defaultCollapsed = false, children }) {
     <SidebarContext.Provider value={value}>{children}</SidebarContext.Provider>
   );
 }
-
 function Sidebar({ className, ...props }) {
   const { collapsed } = useSidebar();
 
@@ -41,7 +40,6 @@ function Sidebar({ className, ...props }) {
     />
   );
 }
-
 function SidebarHeader({ className, ...props }) {
   return (
     <div
