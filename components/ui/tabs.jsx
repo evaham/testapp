@@ -1,0 +1,88 @@
+"use client"
+
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+import { cva } from "class-variance-authority";
+import { cn } from "cn"
+
+function Tabs({
+  className,
+  orientation = "horizontal",
+  ...props
+}) {
+  return (
+    <TabsPrimitive.Root
+      data-slot="tabs"
+      data-orientation={orientation}
+      className={cn(
+        "group/tabs flex gap-2 data-horizontal:flex-col",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+const tabsListVariants = cva(
+  "group/tabs-list inline-flex w-fit items-center justify-center rounded-md p-[3px] text-slate-500 group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
+  {
+    variants: {
+      variant: {
+        default: "bg-gray-100",
+        line: "gap-1 bg-transparent",
+        buttonGroup: "gap-0 overflow-hidden border border-neutral-800/20 bg-white p-0 divide-x divide-gray-300",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
+
+function TabsList({
+  className,
+  variant = "default",
+  ...props
+}) {
+  return (
+    <TabsPrimitive.List
+      data-slot="tabs-list"
+      data-variant={variant}
+      className={cn(tabsListVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+function TabsTrigger({
+  className,
+  ...props
+}) {
+  return (
+    <TabsPrimitive.Tab
+      data-slot="tabs-trigger"
+      className={cn(
+        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-neutral-800/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-neutral-800 focus-visible:border-[#1570EF] focus-visible:ring-[3px] focus-visible:ring-[#1570EF]/50 focus-visible:outline-1 focus-visible:outline-[#1570EF] disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-[variant=default]/tabs-list:data-active:shadow-thin group-data-[variant=buttonGroup]/tabs-list:rounded-none group-data-[variant=buttonGroup]/tabs-list:px-4 group-data-[variant=buttonGroup]/tabs-list:py-1 group-data-[variant=buttonGroup]/tabs-list:h-full group-data-[variant=buttonGroup]/tabs-list:hover:bg-gray-50 group-data-[variant=buttonGroup]/tabs-list:data-active:font-semibold group-data-[variant=buttonGroup]/tabs-list:data-active:shadow-none group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "group-data-[variant=buttonGroup]/tabs-list:data-active:bg-[#26499d] group-data-[variant=buttonGroup]/tabs-list:data-active:text-white group-data-[variant=buttonGroup]/tabs-list:data-active:hover:bg-[#26499d] group-data-[variant=buttonGroup]/tabs-list:data-active:hover:text-white group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+        "data-active:bg-white data-active:text-[#26499d] font-semibold",
+        "after:absolute after:bg-[#26499d] after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-1 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-1 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function TabsContent({
+  className,
+  ...props
+}) {
+  return (
+    <TabsPrimitive.Panel
+      data-slot="tabs-content"
+      className={cn("flex-1 text-sm outline-none", className)}
+      {...props}
+    />
+  )
+}
+
+export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
