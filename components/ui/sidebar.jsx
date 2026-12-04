@@ -27,7 +27,6 @@ function SidebarProvider({ defaultCollapsed = false, children }) {
 }
 function Sidebar({ className, ...props }) {
   const { collapsed } = useSidebar();
-
   return (
     <aside
       data-slot="sidebar"
