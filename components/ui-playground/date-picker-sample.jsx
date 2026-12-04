@@ -42,7 +42,8 @@ export function DatePickerSample() {
               <Calendar
                 mode="single"
                 selected={date}
-                defaultMonth={date}
+                defaultMonth={date ?? new Date(2025, 4, 3)}
+                today={date ?? new Date(2025, 4, 3)}
                 onSelect={(selected) => {
                   setDate(selected);
                   setOpen(false);

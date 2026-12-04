@@ -30,6 +30,7 @@ export function CalendarSample() {
           <Calendar
             mode="single"
             selected={date}
+            today={new Date(2025, 4, 3)}
             onSelect={setDate}
             className="rounded-lg border"
           />
@@ -42,6 +43,7 @@ export function CalendarSample() {
           <Calendar
             mode="range"
             selected={range}
+            today={new Date(2025, 4, 3)}
             onSelect={setRange}
             className="rounded-lg border"
           />
