@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'export',
-  basePath: '/testapp',
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '/testapp',
   images: {
     unoptimized: true,
   },

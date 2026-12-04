@@ -47,7 +47,22 @@ function SidebarNav() {
   const [manual, setManual] = React.useState({ pathname: null, groups: {} });
   const manualGroups = manual.pathname === pathname ? manual.groups : {};
 
-  const isActive = (href) => pathname === href;
+  // basePath를 고려한 경로 비교
+  const getBasePath = () => {
+    if (typeof window === 'undefined') return '';
+    return window.location.pathname.split('/').length > 2 ? `/${window.location.pathname.split('/')[1]}` : '';
+  };
+  
+  const basePath = getBasePath();
+
+  const isActive = (href) => {
+    // basePath가 있으면 현재 경로에서 basePath 제거 후 비교
+    if (basePath && pathname.startsWith(basePath)) {
+      return pathname.slice(basePath.length) === href || pathname === basePath + href;
+    }
+    return pathname === href;
+  };
+  
   const hasActiveChild = (item) => item.children?.some((child) => isActive(child.href)) ?? false;
   const isGroupOpen = (item) => manualGroups[item.title] ?? hasActiveChild(item);
   const setGroupOpen = (item, open) =>
